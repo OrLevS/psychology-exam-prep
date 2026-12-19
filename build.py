@@ -1,0 +1,29 @@
+"""Builds index.html from template.html + content/*.json + plan.json.
+Run: python3 build.py   (from this folder)"""
+import json, pathlib, sys
+
+here = pathlib.Path(__file__).parent
+units = [json.loads((here / f"content/u{i}.json").read_text()) for i in range(1, 7)]
+extra = json.loads((here / "plan.json").read_text())
+
+# sanity checks
+topics = {t["id"] for u in units for t in u["topics"]}
+errs = []
+for u in units:
+    for q in u["quiz"] + [c for t in u["topics"] for c in t.get("check", [])]:
+        if not 0 <= q["answer"] < len(q["options"]):
+            errs.append(f"{u['id']}: bad answer index in: {q['q'][:40]}")
+        if q.get("topic") and q["topic"] not in topics:
+            errs.append(f"{u['id']}: unknown topic {q['topic']}")
+for s in extra["plan"]:
+    for t in s["topics"]:
+        if t not in topics:
+            errs.append(f"plan {s['id']}: unknown topic {t}")
+if errs:
+    print("\n".join(errs)); sys.exit(1)
+
+data = {"units": units, **extra}
+js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+html = (here / "template.html").read_text().replace("/*DATA*/null", js)
+(here / "index.html").write_text(html)
+print("ok", len(html) // 1024, "KB")
