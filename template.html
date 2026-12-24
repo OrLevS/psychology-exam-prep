@@ -177,9 +177,10 @@ details.quiet{background:transparent;border:0;padding:8px 0;margin:10px 0 0}deta
 .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cubes.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .withIc{display:flex;gap:14px;align-items:center}.withIc .ic{flex:none;padding:8px}.withIc .ic svg{width:56px;height:56px;display:block}
+.cubes.three{grid-template-columns:repeat(3,minmax(0,1fr))}.fcW{font-size:1.35em;line-height:1.3}.fcEx{margin:14px 0 0;font-size:.85em;color:var(--soft)}[hidden]{display:none!important}
 .res{display:grid;gap:12px}#scr details:not(.quiet){margin-top:10px}
 @media(max-width:900px){.cubes.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.tiles,.cubes.five{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.prep{grid-template-columns:minmax(0,1fr)}.prep .tile{flex-direction:row;align-items:center}.tiles.prep svg{width:120px;flex:none;aspect-ratio:200/130}}
+@media(max-width:700px){.tiles,.cubes.five,.cubes.three{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.prep{grid-template-columns:minmax(0,1fr)}.prep .tile{flex-direction:row;align-items:center}.tiles.prep svg{width:120px;flex:none;aspect-ratio:200/130}}
 </style>
 </head>
 <body>
@@ -232,6 +233,12 @@ function visual(v) {
 // ---------- מסלול אחד: מסך אחד בכל פעם, כפתור ראשי אחד
 const QALL = {}; Q.forEach(q => QALL[q.id] = q); Object.values(TOP).forEach(t => t.check.forEach(q => QALL[q.id] = q));
 const CALL = Object.fromEntries(CARDS.map(c => [c.id, c]));
+// מילים ומושגים: המילים הגבוהות מ-words.json, והמושגים מהגדרות החומר עצמו
+const GLOSS = {};
+U.forEach(u => { const w = DATA.words[u.id].map((x, i) => ({id: `${u.id}w${i}`, front: x.w, back: x.def, ex: x.ex})), seen = new Set(w.map(x => x.front)), t = [];
+  u.topics.forEach(tp => (tp.terms || []).forEach((x, i) => { if (!seen.has(x.term)) { seen.add(x.term); t.push({id: `${tp.id}g${i}`, front: x.term, back: x.def}); } }));
+  GLOSS[u.id] = {w, t}; [...w, ...t].forEach(c => CALL[c.id] = c); });
+const knownN = a => a.filter(c => S.known[c.id]).length;
 S.run = S.run || {}; S.ans = S.ans || {};
 const top_ = document.getElementById('top');
 const bar = (mode, to) => { top_.innerHTML = mode === 'home' ? '<b>הדרך למבחן בפסיכולוגיה</b>' : `<b></b><a href="#${to || 'home'}">${mode === 'play' ? 'יציאה (המקום נשמר)' : to && to !== 'home' ? 'חזרה לנושא' : 'חזרה לדף הבית'}</a>`; };
@@ -264,7 +271,8 @@ function unitPage(u) {
   const box = (h, k, name, sub, cls = '') => `<a class="cube ${cls}" href="#${h}"><span class="ic">${ico(k)}</span><b>${name}</b><span class="small muted">${sub}</span></a>`;
   app.innerHTML = `<div class="wide"><div class="cover">${pic(u.id)}<h1>${esc(u.title)}</h1></div>
   <h2>לומדים</h2><div class="cubes ${u.topics.length === 5 ? 'five' : ''}">${u.topics.map(t => box(t.id, t.id, esc(t.title), S.topics[t.id] ? 'למדת. אפשר לחזור' : S.run[t.id] && S.run[t.id].i ? 'להמשיך' : t === nt ? 'מתחילים כאן' : `${t.steps.length} צעדים`, S.topics[t.id] ? 'done' : t === nt ? 'cur' : '')).join('')}</div>
-  <h2>מתרגלים</h2><div class="cubes">${box('c-' + u.id, 'cards', 'כרטיסיות', `${u.flashcards.length} כרטיסיות`)}${box('p-' + u.id, 'quiz', 'שאלות אמריקאיות', `${u.quiz.length} שאלות עם הסבר`)}${box('o-' + u.id, 'open', 'שאלות פתוחות', `${u.open.length} שאלות לכתיבה`)}${box('sum-' + u.id, 'sum', 'דף סיכום', 'הכול בעמוד אחד')}</div></div>`;
+  <h2>מושגים חשובים</h2><div class="cubes three">${[['w', 'words', 'מילים גבוהות'], ['t', 'terms', 'מושגי הנושא']].map(([k, ic, name]) => { const a = GLOSS[u.id][k], n = knownN(a); return box(`${k}-${u.id}`, ic, name, S.run[`${k}-${u.id}`] && S.run[`${k}-${u.id}`].i ? 'להמשיך' : n ? `ידעת ${n} מתוך ${a.length}` : `${a.length} כרטיסיות`, n === a.length ? 'done' : ''); }).join('')}${box('g-' + u.id, 'list', 'כל המילים ברשימה', 'לחיפוש מהיר')}</div>
+  <h2>מתרגלים</h2><div class="cubes">${box('c-' + u.id, 'cards', 'כרטיסיות', `${u.flashcards.length} שאלות לזכירה`)}${box('p-' + u.id, 'quiz', 'שאלות אמריקאיות', `${u.quiz.length} שאלות עם הסבר`)}${box('o-' + u.id, 'open', 'שאלות פתוחות', `${u.open.length} שאלות לכתיבה`)}${box('sum-' + u.id, 'sum', 'דף סיכום', 'הכול בעמוד אחד')}</div></div>`;
 }
 
 // ---- סוגי מסכים
@@ -272,9 +280,9 @@ const opts = (q, cls, dis) => `<h1 class="q">${esc(q.q)}</h1><div class="opts">$
 const mark = (id, ok) => { if (ok) delete S.wrong[id]; else S.wrong[id] = (S.wrong[id] || 0) + 1; };
 const P = {
   text: (ph, sub, html, label) => ({ph, sub, render: (el, c) => { el.innerHTML = html; c.main(label || 'המשך', c.next); }}),
-  card: (ph, id) => ({ph, sub: 'כרטיסיות', render: (el, c) => {
+  card: (ph, id, sub) => ({ph, sub: sub || 'כרטיסיות', render: (el, c) => {
     const k = CALL[id]; let back = false;
-    const draw = () => { el.innerHTML = `<p class="muted">${back ? 'ידעת?' : 'לענות בקול, ואז להפוך.'}</p><div class="fc ${back ? 'back' : ''}" aria-live="polite">${esc(back ? k.back : k.front)}</div>`;
+    const draw = () => { el.innerHTML = `<p class="muted">${back ? 'ידעת?' : sub ? 'להסביר בקול, ואז להפוך.' : 'לענות בקול, ואז להפוך.'}</p><div class="fc ${back ? 'back' : ''}" aria-live="polite">${back ? `<div>${sub ? `<b>${esc(k.front)}</b><br>` : ""}${esc(k.back)}${k.ex ? `<p class="fcEx"><b>דוגמה:</b> ${esc(k.ex)}</p>` : ""}</div>` : sub ? `<b class="fcW">${esc(k.front)}</b>` : esc(k.front)}</div>`;
       if (!back) c.main('להפוך', () => { back = true; draw(); });
       else c.two('ידעתי', () => { S.known[id] = true; c.next(); }, 'עוד לא', () => { delete S.known[id]; c.next(); }); };
     draw(); }}),
@@ -322,7 +330,8 @@ function plan(key) {           // בחירות אקראיות נשמרות, כד
   if (!s) {
     if (key === 'exam') return {title: 'מבחן דמה', back: 'home', steps: examSteps()};
     if (TOP[key]) return {title: TOP[key].title, back: TOP[key].unit.id, steps: topicSteps(TOP[key]), done: () => { S.topics[key] = true; }};
-    const [, kind, arg] = key.match(/^([pco])-(.+)$/);
+    const [, kind, arg] = key.match(/^([pcowt])-(.+)$/);
+    if (kind === 'w' || kind === 't') { const a = GLOSS[arg][kind], left = a.filter(c => !S.known[c.id]); return {back: arg, steps: keep('cards', () => shuffle(left.length ? left : a).map(c => c.id)).map(id => P.card('מושגים חשובים', id, kind === 'w' ? 'מילים גבוהות' : 'מושגי הנושא'))}; }
     if (kind === 'c') return {back: arg, steps: keep('cards', () => pickCards([arg], 99)).map(id => P.card('חזרה', id))};
     if (kind === 'o') return {back: arg, steps: UN[arg].open.map((_, i) => P.open('תרגול', arg, i))};
     const ids = keep('quiz', () => arg === 'mix' ? pickWrong(16) : (arg === 'wrong' ? shuffle(wrongs()) : shuffle(Q.filter(q => q.unit === arg))).map(q => q.id));
@@ -373,19 +382,23 @@ function all() {
   app.innerHTML = `<h1>תוכנית, הגדרות ומידע</h1>
   <details><summary>כל הפגישות לפי שבועות</summary>${[1, 2, 3, 4].map(w => `<p class="small muted" style="margin:14px 0 4px">שבוע ${w}</p><div class="list">${PLAN.filter(s => s.week === w).map(s => `<a href="#${s.id}">${s.n}. ${esc(s.title)}${S.done[s.id] ? ' <span class="pill">הסתיים</span>' : ''}</a>`).join('')}</div>`).join('')}</details>
   <details><summary>גודל הטקסט</summary><div class="row"><button class="btn ghost" id="fsm">קטן יותר</button><button class="btn ghost" id="fsp">גדול יותר</button></div></details>
-  <details><summary>כרטיסיות שסימנת "ידעתי"</summary><p>${Object.keys(S.known).length} מתוך ${CARDS.length}. איפוס יחזיר את כולן לחזרה.</p><button class="btn ghost" id="reset">לאפס את הסימון</button></details>
+  <details><summary>כרטיסיות שסימנת "ידעתי"</summary><p>${Object.values(CALL).filter(c => S.known[c.id]).length} מתוך ${Object.keys(CALL).length}. איפוס יחזיר את כולן לחזרה.</p><button class="btn ghost" id="reset">לאפס את הסימון</button></details>
   <details><summary>למי שמלווה את הלמידה</summary>${DATA.guide}</details>`;
   document.getElementById('fsm').onclick = () => { S.fs = Math.max(15, S.fs - 1); setFs(); save(); };
   document.getElementById('fsp').onclick = () => { S.fs = Math.min(24, S.fs + 1); setFs(); save(); };
   document.getElementById('reset').onclick = () => { S.known = {}; save(); all(); };
 }
+const glossHtml = u => `<h1>מילים ומושגים</h1><p class="muted">${esc(NAME[u.id])}</p><label class="small muted" for="gf">לחפש מילה</label><input class="sel" id="gf" type="search" autocomplete="off" style="width:100%"><p class="muted" id="gn" role="status" hidden>לא נמצאה מילה כזאת בנושא הזה.</p>${[['w', 'מילים גבוהות', 'ההסברים והדוגמאות כאן נכתבו במיוחד לאתר, במילים פשוטות.'], ['t', 'מושגי הנושא', 'ההגדרות מתוך חומר הקורס.']].map(([k, t, n]) => `<section class="gs"><h2>${t}</h2><p class="small muted">${n}</p><div class="terms">${GLOSS[u.id][k].map(c => `<div><b>${esc(c.front)}</b>: ${esc(c.back)}${c.ex ? `<br><span class="small muted">דוגמה: ${esc(c.ex)}</span>` : ''}</div>`).join('')}</div></section>`).join('')}`;
+const glossFind = () => { document.getElementById('gf').oninput = e => { const q = e.target.value.trim().toLowerCase(); let any = false;
+  document.querySelectorAll('.gs').forEach(s => { let n = 0; s.querySelectorAll('.terms>div').forEach(d => { d.hidden = !d.textContent.toLowerCase().includes(q); if (!d.hidden) n++; }); s.hidden = !n; if (n) any = true; });
+  document.getElementById('gn').hidden = any; }; };
 function summary() { bar(); app.innerHTML = `<h1>דפי סיכום</h1>${U.map(u => `<details><summary>${esc(NAME[u.id])}</summary>${summaryHtml(u, true)}</details>`).join('')}`; }
 // ---------- router
 function route() {
-  const h = location.hash.slice(1) || 'home', m = h.match(/^sum-(u\d)$/);
-  if (h === 'exam' || PLAN.some(x => x.id === h) || TOP[h] || /^(p-(mix|wrong)|[pco]-u[1-6])$/.test(h)) play(h);
+  const h = location.hash.slice(1) || 'home', m = h.match(/^(?:sum|g)-(u\d)$/);
+  if (h === 'exam' || PLAN.some(x => x.id === h) || TOP[h] || /^(p-(mix|wrong)|[pcowt]-u[1-6])$/.test(h)) play(h);
   else if (UN[h]) unitPage(UN[h]);
-  else if (m && UN[m[1]]) { bar('', m[1]); app.innerHTML = summaryHtml(UN[m[1]], true); }
+  else if (m && UN[m[1]]) { bar('', m[1]); app.innerHTML = h[0] === 'g' ? glossHtml(UN[m[1]]) : summaryHtml(UN[m[1]], true); if (h[0] === 'g') glossFind(); }
   else ({all, summary}[h] || home)();
   scrollTo(0, 0);
 }

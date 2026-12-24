@@ -19,6 +19,17 @@ for s in extra["plan"]:
     for t in s["topics"]:
         if t not in topics:
             errs.append(f"plan {s['id']}: unknown topic {t}")
+# each word card must be a word that really appears in that unit
+words = json.loads((here / "words.json").read_text(encoding="utf-8"))
+for u in units:
+    text = json.dumps(u, ensure_ascii=False)
+    seen = [w["w"] for w in words[u["id"]]]
+    if len(seen) != len(set(seen)):
+        errs.append(f"{u['id']}: duplicate word")
+    for w in words[u["id"]]:
+        if w["stem"] not in text:
+            errs.append(f"{u['id']}: word not in unit: {w['w']}")
+        w.pop("stem")
 art = (here / "art.js").read_text(encoding="utf-8")
 for k in [u["id"] for u in units] + sorted(topics):
     if f"\n{k}:" not in art:
@@ -26,7 +37,7 @@ for k in [u["id"] for u in units] + sorted(topics):
 if errs:
     print("\n".join(errs)); sys.exit(1)
 
-data = {"units": units, **extra}
+data = {"units": units, "words": words, **extra}
 js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 html = (here / "template.html").read_text(encoding="utf-8").replace("/*ART*/", art).replace("/*DATA*/null", js)
 (here / "index.html").write_text(html, encoding="utf-8", newline="\n")
