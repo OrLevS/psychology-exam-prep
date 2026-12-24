@@ -34,10 +34,14 @@ art = (here / "art.js").read_text(encoding="utf-8")
 for k in [u["id"] for u in units] + sorted(topics):
     if f"\n{k}:" not in art:
         errs.append(f"no drawing for {k}")
+videos = json.loads((here / "videos.json").read_text(encoding="utf-8"))
+for k in sorted(topics):
+    if k not in videos or not (here / f"video/{k}.mp4").exists() or not (here / f"video/{k}.webp").exists():
+        errs.append(f"no video for {k}")
 if errs:
     print("\n".join(errs)); sys.exit(1)
 
-data = {"units": units, "words": words, **extra}
+data = {"units": units, "words": words, "videos": videos, **extra}
 js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 html = (here / "template.html").read_text(encoding="utf-8").replace("/*ART*/", art).replace("/*DATA*/null", js)
 (here / "index.html").write_text(html, encoding="utf-8", newline="\n")
