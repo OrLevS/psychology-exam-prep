@@ -4,5 +4,6 @@
 
 - `content/u1.json` עד `u6.json`: התוכן של כל יחידה.
 - `plan.json`: תוכנית הפגישות.
+- `art.js`: האיורים, מצוירים בקוד.
 - `template.html`: מבנה האתר.
-- `python3 build.py`: בונה את `index.html` מכל אלה.
+- `python build.py`: בונה את `index.html` מכל אלה.

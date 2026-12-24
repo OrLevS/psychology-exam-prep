@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הדרך למבחן בפסיכולוגיה</title>
-<meta name="claude:search" content="אתר לימוד למבחן בקורס מבוא לפסיכולוגיה של הילד והמתבגר, בעברית. תוכנית של ארבעה שבועות בפגישות קצרות, הסברים בצעדים קטנים, תרשימים, כרטיסיות, שאלות אמריקאיות עם הסברים ומבחן דמה. עיצוב רגוע בצבעי קרם, טורקיז וכתום. דומה לקורס דיגיטלי או חוברת חזרה אינטראקטיבית.">
+<meta name="claude:search" content="אתר לימוד למבחן בקורס מבוא לפסיכולוגיה של הילד והמתבגר, בעברית. דף הבית הוא קוביות מאוירות, אחת לכל נושא. תוכנית של ארבעה שבועות, מסך אחד בכל פעם, תרשימים, כרטיסיות, שאלות אמריקאיות עם הסברים, שאלות פתוחות ומבחן דמה. עיצוב רגוע בצבעי קרם, טורקיז וכתום. דומה לקורס דיגיטלי או חוברת חזרה אינטראקטיבית.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -54,9 +54,9 @@ main{padding-block:28px 80px}
 .next h2{font-size:clamp(24px,3.5vw,34px)}
 .next .btn{background:var(--bg);color:var(--ink)}
 .weeks{display:grid;gap:10px}
-.week{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:10px}
+.week{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px}
 .week span{font-weight:500;font-size:15px}
-.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .dot{border-radius:14px;min-height:64px;padding:8px;background:var(--card);border:2px solid var(--line);text-decoration:none;font-size:14px;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between}
 .dot b{font-size:18px}
 .dot.done{background:var(--tealSoft);border-color:var(--teal)}
@@ -124,16 +124,68 @@ ul.clean{margin:0;padding-inline-start:20px}
 .sel{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
 @media (prefers-reduced-motion:no-preference){.opt,.btn,.dot{transition:background .15s,border-color .15s}}
 @media print{header.top{display:none}}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.7;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.parts{list-style:hebrew;padding-inline-start:28px;margin:0 0 14px}
+.src a{text-underline-offset:3px}
+/* מסלול פשוט */
+.wrap{max-width:760px}
+header.top{position:static;background:transparent;color:var(--soft)}
+header.top .wrap{padding-block:14px 0;min-height:44px}
+header.top b{font-weight:500;font-size:16px}
+header.top a{font-size:16px;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+main{padding-block:12px 40px}
+h1{font-size:clamp(26px,4.6vw,38px)}h2{font-size:1.2em;margin-top:22px}
+.home{display:grid;gap:30px;text-align:center;padding-top:2vh}
+.date{display:grid;gap:2px}.date strong{font-size:clamp(64px,16vw,104px);line-height:1;color:var(--coral)}
+.now{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px 20px}
+.now p{margin:12px 0 0}
+.btn.big{min-height:60px;font-size:1.12em;padding-inline:32px;font-weight:700;background:light-dark(#1F7A70,#3fb5a6)}
+.btn.soft{background:var(--goldSoft);color:var(--ink);min-height:60px}
+.quietLink{justify-self:center;color:var(--soft);min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+.play{display:flex;flex-direction:column;min-height:calc(100dvh - 120px)}
+.where{color:var(--soft);font-size:16px}
+.prog{margin:8px 0 26px}.prog i{overflow:hidden}.prog u{display:block;height:100%;background:var(--teal)}
+#scr{flex:1}#scr .text{font-size:1.12em;line-height:1.8;max-width:60ch}
+#scr h1.q{font-size:clamp(21px,3.4vw,27px);line-height:1.4;margin-bottom:20px}
+.opt.off{opacity:.55}.fb{scroll-margin-bottom:120px}
+.dock{position:sticky;bottom:0;display:flex;gap:10px;background:var(--bg);padding-block:12px max(12px,env(safe-area-inset-bottom));margin-top:20px;border-top:1.5px solid var(--line)}
+.dock .btn.big,.dock .btn.soft{flex:1}.dock .ghost{min-height:60px;padding-inline:16px;border-color:transparent;color:var(--soft)}
+details.quiet{background:transparent;border:0;padding:8px 0;margin:10px 0 0}details.quiet summary{color:var(--soft);font-weight:400;font-size:16px;min-height:36px}
+.list{display:grid}.list a{padding:12px 4px;min-height:48px;text-decoration:none;border-bottom:1px solid var(--line)}
+.list a:last-child{border-bottom:0}
+.wrap{max-width:1040px}.wide{display:grid;gap:18px}#app>*:not(.wide){max-width:740px;margin-inline:auto}#app>details,#app>h1{width:100%}
+.lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:stretch}
+.date{background:var(--coralSoft);border-radius:24px;padding:18px 26px;align-content:center;text-align:center;font-size:16px}.date strong{font-size:clamp(46px,8vw,76px);color:light-dark(#5A2A0C,#F4A261)}
+.now{display:grid;gap:12px;justify-items:start;padding:22px 24px}.now h1{margin:0;font-size:clamp(22px,3.4vw,32px)}.now .bar{width:100%;height:10px}
+.wide>h2{margin:14px 0 -4px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.tile svg{display:block;width:100%;aspect-ratio:200/130}.tiles.two svg{aspect-ratio:200/64}
+.tx{padding:12px 14px 14px;display:grid;gap:8px;flex:1;align-content:space-between}.tx b{line-height:1.3}
+.dts{display:flex;gap:6px}.dts i{width:12px;height:12px;border-radius:50%;border:2px solid var(--teal)}.dts i.on{background:var(--teal)}
+.tile.cur,.cube.cur{border-color:var(--coral);border-width:3px}
+.cover{background:var(--card);border-radius:24px;overflow:hidden;border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center}.cover svg{display:block;width:100%;height:100%;aspect-ratio:200/130}.cover h1{margin:0;padding:16px 22px;font-size:clamp(22px,3.6vw,34px)}
+.cubes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cube{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:8px}.cube b{line-height:1.35;font-weight:500}.cube .small{margin-top:auto}
+.ic{background:#FBF5ED;border-radius:16px;padding:10px;display:grid;place-items:center}.ic svg{width:72px;height:72px}
+.cube.done{border-color:var(--teal);background:var(--tealSoft)}
+@media(hover:hover){.tile:hover,.cube:hover{border-color:var(--teal)}}
+@media(max-width:700px){.tiles,.cubes{grid-template-columns:repeat(2,minmax(0,1fr))}.date{padding:14px 16px}}
+@media(max-width:460px){.lead{grid-template-columns:minmax(0,1fr)}.date{grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:12px;padding:8px}.date strong{font-size:40px}.cover{grid-template-columns:minmax(0,1fr)}.cover svg{aspect-ratio:200/124}.now .btn{width:100%}}
+/* יעל: שש יחידות, ואיור במקום תאריך */
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lead{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.leadArt{border-radius:24px;overflow:hidden;aspect-ratio:200/130;align-self:start}.leadArt svg{display:block;width:100%;height:100%}
+.cubes.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.withIc{display:flex;gap:14px;align-items:center}.withIc .ic{flex:none;padding:8px}.withIc .ic svg{width:56px;height:56px;display:block}
+.res{display:grid;gap:12px}#scr details:not(.quiet){margin-top:10px}
+@media(max-width:900px){.cubes.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.tiles,.cubes.five{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.prep{grid-template-columns:minmax(0,1fr)}.prep .tile{flex-direction:row;align-items:center}.tiles.prep svg{width:120px;flex:none;aspect-ratio:200/130}}
+@media(max-width:460px){.lead{grid-template-columns:minmax(0,1fr)}.leadArt{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<b>הדרך למבחן בפסיכולוגיה</b>
-<nav class="main" id="nav">
-<a href="#home">התוכנית</a><a href="#units">הנושאים</a><a href="#cards">כרטיסיות</a><a href="#practice">תרגול</a><a href="#exam">מבחן דמה</a><a href="#summary">דפי סיכום</a>
-</nav>
-<div class="fsz"><button id="fsm" aria-label="הקטנת טקסט">א-</button><button id="fsp" aria-label="הגדלת טקסט">א+</button></div>
-</div></header>
+<header class="top"><div class="wrap" id="top"></div></header>
 <main class="wrap" id="app"><p>טוען…</p></main>
 <script>
 const DATA = /*DATA*/null;
@@ -141,17 +193,15 @@ const DATA = /*DATA*/null;
 <script>
 {
 const U = DATA.units, PLAN = DATA.plan;
-const COL = ['#2A9D8F','#E9C46A','#F4A261','#E76F51','#8FBFB5','#E6D3B9'];
+const COL = ['#8FBFB5','#E9C46A','#F4A261','#E6D3B9'];
 const LET = ['א','ב','ג','ד','ה'];
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\d+(?:\.\d+)?\s*[–\-־]\s*\d+(?:\.\d+)?/g, m => '\u2066' + m + '\u2069');
-let S = {done:{}, topics:{}, known:{}, wrong:{}, fs:18};
+let S = {done:{}, topics:{}, known:{}, wrong:{}, ans:{}, fs:18};
 try { Object.assign(S, JSON.parse(localStorage.getItem('psy-study-v1') || '{}')); } catch(e) {}
 const save = () => { try { localStorage.setItem('psy-study-v1', JSON.stringify(S)); } catch(e) {} };
 const setFs = () => document.documentElement.style.setProperty('--fs', S.fs + 'px');
 setFs();
-document.getElementById('fsm').onclick = () => { S.fs = Math.max(15, S.fs - 1); setFs(); save(); };
-document.getElementById('fsp').onclick = () => { S.fs = Math.min(24, S.fs + 1); setFs(); save(); };
 
 // indexes
 const TOP = {}, Q = [], CARDS = [];
@@ -180,211 +230,164 @@ function visual(v) {
   return `<section class="vis"><h3>${esc(v.title)}</h3>${h}</section>`;
 }
 
-// ---------- plan / home
-function nextSession() { return PLAN.find(s => !S.done[s.id]) || PLAN[PLAN.length - 1]; }
-function sessionLine(s) { return s.topics.map(id => TOP[id] ? TOP[id].title : '').filter(Boolean).join(' · ') || s.focus || ''; }
+/*ART*/
+// ---------- מסלול אחד: מסך אחד בכל פעם, כפתור ראשי אחד
+const QALL = {}; Q.forEach(q => QALL[q.id] = q); Object.values(TOP).forEach(t => t.check.forEach(q => QALL[q.id] = q));
+const CALL = Object.fromEntries(CARDS.map(c => [c.id, c]));
+S.run = S.run || {}; S.ans = S.ans || {};
+const top_ = document.getElementById('top');
+const bar = (mode, to) => { top_.innerHTML = mode === 'home' ? '<b>הדרך למבחן בפסיכולוגיה</b>' : `<b></b><a href="#${to || 'home'}">${mode === 'play' ? 'יציאה (המקום נשמר)' : to && to !== 'home' ? 'חזרה לנושא' : 'חזרה לדף הבית'}</a>`; };
+const nextSession = () => PLAN.find(s => !S.done[s.id]);
+const more = (label, html) => `<details class="quiet"><summary>${label}</summary>${html}</details>`;
+const srcBox = s => s ? more('מאיפה זה בחומר', `<div class="src">${esc(s)}</div>`) : '';
+const wrongs = () => Q.filter(q => S.wrong[q.id]);
+const learned = u => u.topics.filter(t => S.topics[t.id]).length;
+const dots = u => `<span class="dts" role="img" aria-label="${learned(u)} מתוך ${u.topics.length} חלקים נלמדו">${u.topics.map(t => `<i class="${S.topics[t.id] ? 'on' : ''}"></i>`).join('')}</span>`;
+const NAME = {u1: 'פסיכולוגיה כמדע', u2: 'התפתחות רגשית', u3: 'התקשרות', u4: 'פיאז\'ה, אריקסון וגיל ההתבגרות', u5: 'פרויד ומאסלו', u6: 'למידה והתניה'};
+
 function home() {
-  const nx = nextSession(), doneN = PLAN.filter(s => S.done[s.id]).length;
-  const weeks = [1, 2, 3, 4].map(w => `<div class="week"><span>שבוע ${w}</span><div class="dots">${PLAN.filter(s => s.week === w).map(s => `<a class="dot ${S.done[s.id] ? 'done' : ''} ${s === nx ? 'now' : ''}" href="#${s.id}"><b>${s.n}</b>${esc(s.short)}</a>`).join('')}</div></div>`).join('');
-  app.innerHTML = `
-  <div class="hero">
-    <div class="next">
-      <div class="small">${doneN ? `עשית ${doneN} פגישות מתוך ${PLAN.length}` : 'מתחילות מכאן'}</div>
-      <h2>הפגישה הבאה: ${nx.n}. ${esc(nx.title)}</h2>
-      <p>${esc(sessionLine(nx))}</p>
-      <a class="btn" href="#${nx.id}">לפתוח את הפגישה</a>
-    </div>
-    <div class="weeks" aria-label="מפת החודש">${weeks}</div>
-  </div>
-  <section class="band"><div class="wrap">
-    <h2>כל פגישה בנויה אותו דבר</h2>
-    <p class="muted">בערך 60 דקות. הסדר קבוע, כדי שתמיד יהיה ברור מה עכשיו ומה אחר כך.</p>
-    <div class="routine">${DATA.routine.map(r => `<div><b>${esc(r.t)}</b><span class="small">${esc(r.min)} דקות</span><div class="small muted">${esc(r.d)}</div></div>`).join('')}</div>
-  </div></section>
-  <h2>מה יש באתר</h2>
-  <div class="grid">
-    <a class="card" href="#units" style="text-decoration:none"><h3>הנושאים</h3><p class="muted">6 יחידות. כל נושא מוסבר בצעדים קטנים, צעד אחד בכל פעם.</p></a>
-    <a class="card" href="#cards" style="text-decoration:none"><h3>כרטיסיות</h3><p class="muted">${CARDS.length} כרטיסיות של מושגים, חוקרים וניסויים.</p></a>
-    <a class="card" href="#practice" style="text-decoration:none"><h3>תרגול</h3><p class="muted">${Q.length} שאלות אמריקאיות. אחרי כל שאלה מופיע הסבר.</p></a>
-    <a class="card" href="#exam" style="text-decoration:none"><h3>מבחן דמה</h3><p class="muted">25 שאלות מכל החומר. בסוף רואים באיזה נושא כדאי לחזור.</p></a>
-  </div>
-  <details style="margin-top:24px"><summary>למי שמלווה את הלמידה</summary>${DATA.guide}</details>`;
+  bar('home');
+  const nx = nextSession(), n = PLAN.filter(s => S.done[s.id]).length, mid = nx && S.run[nx.id] && S.run[nx.id].i > 0, w = wrongs().length;
+  const cur = nx && nx.topics.length ? TOP[nx.topics[0]].unit : null;
+  app.innerHTML = `<div class="wide"><section class="lead"><div class="leadArt">${pic(cur ? cur.id : nx && nx.exam ? 'exam' : 'again')}</div>
+  <div class="now">${nx ? `<span class="small">פגישה ${nx.n} מתוך ${PLAN.length}</span><h1>${esc(nx.title)}</h1><a class="btn big" href="#${nx.id}">${mid ? 'להמשיך מאיפה שעצרת' : 'להתחיל'}</a>` : `<h1>סיימת את כל הפגישות</h1><a class="btn big" href="#p-mix">לחזור על שאלות</a>`}
+  <div class="bar" role="img" aria-label="${n} מתוך ${PLAN.length} פגישות הסתיימו"><i style="width:${100 * n / PLAN.length}%"></i></div></div></section>
+  <h2>או לבחור נושא</h2>
+  <div class="tiles">${U.map(u => `<a class="tile ${u === cur ? 'cur' : ''}" href="#${u.id}">${pic(u.id)}<span class="tx"><b>${esc(NAME[u.id])}</b>${dots(u)}</span></a>`).join('')}</div>
+  <h2>לקראת המבחן</h2>
+  <div class="tiles prep"><a class="tile" href="#exam">${pic('exam')}<span class="tx"><b>מבחן דמה</b><span class="small muted">${S.run.exam && S.run.exam.i ? 'להמשיך מאיפה שעצרת' : '25 שאלות מכל החומר'}</span></span></a><a class="tile" href="#${w ? 'p-wrong' : 'p-mix'}">${pic('again')}<span class="tx"><b>${w ? 'שאלות לחזור עליהן' : 'שאלות מעורבות'}</b><span class="small muted">${w ? (w === 1 ? 'שאלה אחת שעוד לא הצליחה' : `${w} שאלות שעוד לא הצליחו`) : '16 שאלות מכל הנושאים'}</span></span></a><a class="tile" href="#summary">${pic('sums')}<span class="tx"><b>דפי סיכום</b><span class="small muted">כל היחידות, עם התרשימים</span></span></a></div>
+  <a class="quietLink" href="#all">תוכנית, הגדרות ומידע</a></div>`;
 }
-function session(s) {
-  const prev = PLAN[PLAN.indexOf(s) - 1];
-  const items = [];
-  if (s.warm) items.push(`<b>חימום: חזרה על כרטיסיות</b><p class="muted">${esc(s.warm.text)}</p><button class="btn ghost" data-cards="${esc(s.warm.units.join(','))}">לפתוח כרטיסיות</button>`);
-  if (s.topics.length) items.push(`<b>לומדות חומר חדש</b><div class="grid" style="margin-top:8px">${s.topics.map(id => { const t = TOP[id]; return t ? `<a class="topicBtn ${S.topics[id] ? 'done' : ''}" href="#${id}"><span>${esc(t.title)}<br><span class="small muted">${esc(t.unit.title)}</span></span><span aria-hidden="true">←</span></a>` : ''; }).join('')}</div>`);
-  if (s.videos && s.videos.length) items.push(`<b>אפשר לצפות יחד במודל</b><p class="muted small">הסרטונים של המרצה לא נמצאים באתר הזה. אם יש זמן, אפשר לצפות בהם במודל אחרי ההסבר:</p><ul class="clean small">${s.videos.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`);
-  items.push(`<b>הפסקה</b><p class="muted">5 דקות. לקום, לשתות, לזוז.</p>`);
-  if (s.practice) items.push(`<b>תרגול</b><p class="muted">${esc(s.practice.text)}</p><button class="btn" data-prac="${esc(s.practice.topics.join(','))}" data-mode="${esc(s.practice.mode || 'topics')}">להתחיל לתרגל</button>`);
-  if (s.exam) items.push(`<b>מבחן דמה</b><p class="muted">25 שאלות מכל הנושאים. בלי הסבר באמצע, ההסברים מופיעים בסוף.</p><a class="btn coral" href="#exam">להתחיל מבחן דמה</a>`);
-  if (s.extra) items.push(`<b>${esc(s.extra.t)}</b><p class="muted">${esc(s.extra.d)}</p>`);
-  items.push(`<b>סיום</b><p class="muted">ספרי בקול שלושה דברים שלמדת היום. אחר כך לסמן שהפגישה הסתיימה.</p>`);
-  app.innerHTML = `<a href="#home" class="muted small">→ חזרה לתוכנית</a>
-  <h1>פגישה ${s.n}: ${esc(s.title)}</h1><p class="muted">שבוע ${s.week}</p>
-  <ol class="steps-list">${items.map((h, i) => `<li><span class="n">${i + 1}</span><div>${h}</div></li>`).join('')}</ol>
-  <div class="row" style="margin-top:22px"><button class="btn ${S.done[s.id] ? 'ghost' : 'coral'}" id="mark">${S.done[s.id] ? 'סומן שהסתיים. לבטל סימון' : 'סיימנו את הפגישה'}</button>
-  ${PLAN[PLAN.indexOf(s) + 1] ? `<a class="btn ghost" href="#${PLAN[PLAN.indexOf(s) + 1].id}">לפגישה הבאה</a>` : ''}</div>`;
-  document.getElementById('mark').onclick = () => { S.done[s.id] = !S.done[s.id]; save(); S.done[s.id] ? go('home') : session(s); };
-  app.querySelectorAll('[data-cards]').forEach(b => b.onclick = () => go('cards', {units: b.dataset.cards.split(',')}));
-  app.querySelectorAll('[data-prac]').forEach(b => b.onclick = () => go('practice', b.dataset.mode === 'units' ? {units: b.dataset.prac.split(',')} : {topics: b.dataset.prac.split(',')}));
+function unitPage(u) {
+  bar();
+  const nt = u.topics.find(t => !S.topics[t.id]);
+  const box = (h, k, name, sub, cls = '') => `<a class="cube ${cls}" href="#${h}"><span class="ic">${ico(k)}</span><b>${name}</b><span class="small muted">${sub}</span></a>`;
+  app.innerHTML = `<div class="wide"><div class="cover">${pic(u.id)}<h1>${esc(u.title)}</h1></div>
+  <h2>לומדים</h2><div class="cubes ${u.topics.length === 5 ? 'five' : ''}">${u.topics.map(t => box(t.id, t.id, esc(t.title), S.topics[t.id] ? 'למדת. אפשר לחזור' : S.run[t.id] && S.run[t.id].i ? 'להמשיך' : t === nt ? 'מתחילים כאן' : `${t.steps.length} צעדים`, S.topics[t.id] ? 'done' : t === nt ? 'cur' : '')).join('')}</div>
+  <h2>מתרגלים</h2><div class="cubes">${box('c-' + u.id, 'cards', 'כרטיסיות', `${u.flashcards.length} כרטיסיות`)}${box('p-' + u.id, 'quiz', 'שאלות אמריקאיות', `${u.quiz.length} שאלות עם הסבר`)}${box('o-' + u.id, 'open', 'שאלות פתוחות', `${u.open.length} שאלות לכתיבה`)}${box('sum-' + u.id, 'sum', 'דף סיכום', 'הכול בעמוד אחד')}</div></div>`;
 }
 
-// ---------- units / topics
-function units() {
-  app.innerHTML = `<h1>הנושאים</h1><p class="muted">6 יחידות, לפי הסדר של הקורס.</p>
-  <div class="grid">${U.map((u, i) => { const d = u.topics.filter(t => S.topics[t.id]).length; return `<a class="card" href="#${u.id}" style="text-decoration:none;border-top:8px solid ${u.color}"><span class="small muted">יחידה ${i + 1}</span><h3>${esc(u.title)}</h3><p class="small muted">${esc(u.oneLine)}</p><span class="pill">${d} מתוך ${u.topics.length} חלקים</span></a>`; }).join('')}</div>`;
-}
-function unit(u) {
-  const i = U.indexOf(u);
-  app.innerHTML = `<a href="#units" class="muted small">→ כל הנושאים</a>
-  <div class="unitHead" style="background:${u.color}"><span class="small">יחידה ${i + 1}</span><h1>${esc(u.title)}</h1><p style="margin:0">${esc(u.oneLine)}</p></div>
-  <h2>החלקים ביחידה</h2>
-  <div class="grid">${u.topics.map(t => `<a class="topicBtn ${S.topics[t.id] ? 'done' : ''}" href="#${t.id}"><span><span class="small muted">חלק ${t.n}</span><br>${esc(t.title)}</span><span aria-hidden="true">←</span></a>`).join('')}</div>
-  <div class="row" style="margin-top:18px"><button class="btn" id="pu">לתרגל את כל היחידה (${u.quiz.length} שאלות)</button><button class="btn ghost" id="cu">כרטיסיות של היחידה</button></div>
-  <section class="band"><div class="wrap"><h2>דף סיכום</h2><ul class="clean">${u.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-  ${u.tricks && u.tricks.length ? `<h3 style="margin-top:18px">טריקים לזכירה</h3><div class="grid">${u.tricks.map(t => `<div class="card"><b>${esc(t.for)}</b><p class="small" style="margin:6px 0 0">${esc(t.trick)}</p></div>`).join('')}</div><p class="small muted">הטריקים הם עזר שלנו לזיכרון. הם לא חלק מחומר הקורס.</p>` : ''}</div></section>
-  <h2>שאלות פתוחות לתרגול</h2><p class="muted">קודם לענות בקול או בכתב, ורק אחר כך לפתוח את התשובה.</p>
-  ${u.open.map(o => `<details><summary>${esc(o.q)}</summary><ul class="clean">${o.answer.map(a => `<li>${esc(a)}</li>`).join('')}</ul><div class="src">מקור: ${esc(o.src)}</div></details>`).join('')}`;
-  document.getElementById('pu').onclick = () => go('practice', {units: [u.id]});
-  document.getElementById('cu').onclick = () => go('cards', {units: [u.id]});
-}
-function topic(t) {
-  let k = 0, all = false;
-  const st = t.steps, u = t.unit, idx = u.topics.indexOf(t), nextT = u.topics[idx + 1] || (U[U.indexOf(u) + 1] || {}).topics?.[0];
-  const stepHtml = (s, i) => `<span class="small muted">צעד ${i + 1} מתוך ${st.length}</span><h3>${esc(s.title)}</h3><div class="text">${esc(s.text)}</div>${s.example ? `<div class="ex"><b>דוגמה</b>${esc(s.example)}</div>` : ''}<div class="src">מקור: ${esc(s.src)}</div>`;
-  const draw = () => {
-    const last = k >= st.length;
-    app.innerHTML = `<a href="#${u.id}" class="muted small">→ ${esc(u.title)}</a>
-    <h1>${esc(t.title)}</h1>
-    <div class="goal"><b>המטרה: </b>${esc(t.goal)}</div>
-    <div class="row" style="justify-content:space-between"><div class="prog" style="flex:1" aria-hidden="true">${st.map((_, i) => `<i class="${i < k || all || last ? 'on' : (i === k ? 'on' : '')}"></i>`).join('')}</div>
-    <button class="btn ghost small" id="all">${all ? 'צעד אחד בכל פעם' : 'להציג הכל ברצף'}</button></div>
-    ${all ? st.map((s, i) => `<div class="stepper" style="margin-bottom:12px">${stepHtml(s, i)}</div>`).join('') + rest()
-      : last ? rest() : `<div class="stepper" aria-live="polite">${stepHtml(st[k], k)}</div>
-      <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn ghost" id="prev" ${k ? '' : 'disabled'}>→ הקודם</button><button class="btn" id="nx">${k === st.length - 1 ? 'סיימתי את ההסבר' : 'הבא ←'}</button></div>`}`;
-    document.getElementById('all').onclick = () => { all = !all; draw(); };
-    const p = document.getElementById('prev'), n = document.getElementById('nx');
-    if (p) p.onclick = () => { k--; draw(); };
-    if (n) n.onclick = () => { k++; draw(); scrollTo(0, 0); };
-    const c = document.getElementById('chk'); if (c) quiz(c, t.check || [], {feedback: true, compact: true});
-    const m = document.getElementById('tdone'); if (m) m.onclick = () => { S.topics[t.id] = true; save(); go(nextT ? nextT.id : 'units'); };
-    const b = document.getElementById('back'); if (b) b.onclick = () => { k = 0; draw(); };
-  };
-  const rest = () => `${visual(t.visual)}
-    ${t.terms && t.terms.length ? `<h2>מילים חשובות</h2><div class="terms">${t.terms.map(x => `<div><b>${esc(x.term)}</b>: ${esc(x.def)}</div>`).join('')}</div>` : ''}
-    <h2 style="margin-top:24px">בדיקה קטנה</h2><div id="chk"></div>
-    <div class="row" style="margin-top:22px">${all ? '' : '<button class="btn ghost" id="back">לקרוא שוב מההתחלה</button>'}<button class="btn coral" id="tdone">סיימתי את החלק${nextT ? ', לחלק הבא' : ''}</button></div>`;
-  draw();
-}
+// ---- סוגי מסכים
+const opts = (q, cls, dis) => `<h1 class="q">${esc(q.q)}</h1><div class="opts">${q.options.map((o, j) => `<button class="opt ${cls(j)}" data-j="${j}" ${dis ? 'disabled' : ''}><span class="l">${LET[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+const mark = (id, ok) => { if (ok) delete S.wrong[id]; else S.wrong[id] = (S.wrong[id] || 0) + 1; };
+const P = {
+  text: (ph, sub, html, label) => ({ph, sub, render: (el, c) => { el.innerHTML = html; c.main(label || 'המשך', c.next); }}),
+  card: (ph, id) => ({ph, sub: 'כרטיסיות', render: (el, c) => {
+    const k = CALL[id]; let back = false;
+    const draw = () => { el.innerHTML = `<p class="muted">${back ? 'ידעת?' : 'לענות בקול, ואז להפוך.'}</p><div class="fc ${back ? 'back' : ''}" aria-live="polite">${esc(back ? k.back : k.front)}</div>`;
+      if (!back) c.main('להפוך', () => { back = true; draw(); });
+      else c.two('ידעתי', () => { S.known[id] = true; c.next(); }, 'עוד לא', () => { delete S.known[id]; c.next(); }); };
+    draw(); }}),
+  quiz: (ph, sub, id) => ({ph, sub, render: (el, c) => {
+    const q = QALL[id]; let ch = null;
+    const draw = () => { el.innerHTML = opts(q, j => ch === null ? '' : j === q.answer ? 'right' : j === ch ? 'wrong' : 'off', ch !== null) + (ch === null ? '' : `<div class="fb ${ch === q.answer ? 'ok' : 'no'}" role="status"><b>${ch === q.answer ? 'נכון.' : `התשובה היא ${LET[q.answer]}.`}</b> ${esc(q.why)}</div>${srcBox(q.src)}`);
+      el.querySelectorAll('.opt').forEach(b => b.onclick = () => { ch = +b.dataset.j; mark(id, ch === q.answer); save(); draw(); });
+      ch === null ? c.main('לבחור תשובה', null) : c.main('המשך', c.next); if (ch !== null) el.querySelector('.fb').scrollIntoView({block: 'nearest'}); };
+    draw(); }}),
+  open: (ph, uid, i) => ({ph, sub: 'שאלה פתוחה', render: (el, c) => {
+    const o = UN[uid].open[i], id = `o${uid}${i}`; let show = false;
+    const draw = () => { el.innerHTML = `<h1 class="q">${esc(o.q)}</h1><label class="small muted" for="ta">לכתוב כאן, או לענות בקול</label><textarea id="ta" rows="${show ? 5 : 9}">${esc(S.ans[id] || '')}</textarea>${show ? `<h2>מה צריך להופיע</h2><ul class="clean">${o.answer.map(a => `<li>${esc(a)}</li>`).join('')}</ul>${srcBox(o.src)}` : ''}`;
+      el.querySelector('#ta').oninput = e => { S.ans[id] = e.target.value; save(); };
+      show ? c.main('המשך', c.next) : c.main('לבדוק את התשובה', () => { show = true; draw(); }); };
+    draw(); }}),
+  // מבחן דמה: בלי הסבר באמצע, אפשר לחזור ולשנות עד ההגשה
+  exq: (r, id, num, tot) => ({ph: 'מבחן דמה', sub: `שאלה ${num} מתוך ${tot}`, render: (el, c) => {
+    const q = QALL[id];
+    const draw = () => { const ch = r.a[id]; el.innerHTML = opts(q, j => j === ch ? 'sel' : '');
+      el.querySelectorAll('.opt').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.j === ch); b.onclick = () => { r.a[id] = +b.dataset.j; save(); draw(); }; });
+      c.main(ch === undefined ? 'לבחור תשובה' : num === tot ? 'להגיש' : 'לשאלה הבאה', ch === undefined ? null : c.next); };
+    draw(); }}),
+  result: (r, ids) => ({ph: 'תוצאות', sub: '', lock: true, render: (el, c) => {
+    const ok = id => r.a[id] === QALL[id].answer, bad = ids.filter(id => !ok(id));
+    if (!r.sc) { ids.forEach(id => mark(id, ok(id))); r.sc = 1; save(); }
+    el.innerHTML = `<h1>${ids.length - bad.length} מתוך ${ids.length}</h1><h2>לפי נושאים</h2><div class="res">${U.map(u => { const a = ids.filter(id => QALL[id].unit === u.id), g = a.filter(ok).length, pc = 100 * g / a.length; return `<div><div class="row" style="justify-content:space-between"><span>${esc(NAME[u.id])}</span><span>${g} מתוך ${a.length}</span></div><div class="bar"><i style="width:${pc}%;background:${pc < 60 ? 'var(--coral)' : 'var(--teal)'}"></i></div></div>`; }).join('')}</div><p class="small muted" style="margin-top:12px">פס כתום: כדאי לחזור על הנושא הזה.</p>
+    ${bad.length ? `<h2>שאלות לחזור עליהן</h2>${bad.map(id => { const q = QALL[id]; return `<details><summary>${esc(q.q)}</summary><p>התשובה הנכונה: <b>${esc(q.options[q.answer])}</b></p><p class="muted small">בחרת: ${esc(q.options[r.a[id]])}</p><p>${esc(q.why)}</p>${srcBox(q.src)}</details>`; }).join('')}` : '<p class="text">כל התשובות נכונות.</p>'}`;
+    c.main('המשך', c.next); }}),
+};
+const summaryHtml = (u, full) => `<h1>${esc(u.title)}</h1><ul class="clean">${u.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul>${u.tricks && u.tricks.length ? more('טריקים לזכירה', u.tricks.map(t => `<p><b>${esc(t.for)}:</b> ${esc(t.trick)}</p>`).join('') + '<p class="small muted">הטריקים הם עזר שלנו, לא חלק מחומר הקורס.</p>') : ''}${full ? more('התרשימים של היחידה', u.topics.map(t => visual(t.visual)).join('')) : ''}`;
+const topicSteps = t => [
+  ...t.steps.map((s, i) => P.text('לומדים', t.title, `${i ? '' : `<div class="goal withIc"><span class="ic">${ico(t.id)}</span><div><b>${esc(t.title)}</b><br>${esc(t.goal)}</div></div>`}<h1>${esc(s.title)}</h1><p class="text">${esc(s.text)}</p>${s.example ? `<div class="ex"><b>דוגמה</b>${esc(s.example)}</div>` : ''}${srcBox(s.src)}`)),
+  ...(t.visual ? [P.text('לומדים', t.title, visual(t.visual))] : []),
+  ...(t.terms && t.terms.length ? [P.text('לומדים', t.title, `<h1>מילים חשובות</h1><div class="terms">${t.terms.map(x => `<div><b>${esc(x.term)}</b>: ${esc(x.def)}</div>`).join('')}</div>`)] : []),
+  ...t.check.map(q => P.quiz('לומדים', 'בדיקה קטנה', q.id))];
+const pickCards = (units, n) => { const all = shuffle(CARDS.filter(c => units.includes(c.unit))); return [...all.filter(c => !S.known[c.id]), ...all.filter(c => S.known[c.id])].slice(0, n).map(c => c.id); };
+const pickWrong = n => [...shuffle(wrongs()), ...shuffle(Q.filter(q => !S.wrong[q.id]))].slice(0, n).map(q => q.id);
+const weakUnits = () => { const sc = Object.fromEntries(U.map(u => [u.id, 0])); Object.keys(S.wrong).forEach(id => { if (QALL[id]) sc[QALL[id].unit]++; }); return U.map(u => u.id).sort((a, b) => sc[b] - sc[a]).slice(0, 2); };
+const pickExam = () => { const per = Math.floor(25 / U.length), qs = U.flatMap(u => shuffle(Q.filter(q => q.unit === u.id)).slice(0, per)); return shuffle([...qs, ...shuffle(Q.filter(q => !qs.includes(q))).slice(0, 25 - qs.length)]).map(q => q.id); };
 
-// ---------- quiz engine
-function quiz(el, qs, o) {
-  o = o || {}; let i = 0, score = 0, chosen = null; const ans = [];
-  const draw = () => {
-    if (i >= qs.length) return end();
-    const q = qs[i];
-    el.innerHTML = `${qs.length > 1 ? `<div class="row small muted" style="justify-content:space-between"><span>שאלה ${i + 1} מתוך ${qs.length}</span><span>${esc((UN[q.unit] || {}).title || '')}</span></div><div class="bar" style="margin:6px 0 16px"><i style="width:${100 * i / qs.length}%"></i></div>` : ''}
-    <div class="card"><div class="q">${esc(q.q)}</div><div class="opts">${q.options.map((op, j) => `<button class="opt ${chosen === j ? 'sel' : ''} ${chosen !== null && o.feedback ? (j === q.answer ? 'right' : j === chosen ? 'wrong' : '') : ''}" data-j="${j}" ${chosen !== null && o.feedback ? 'disabled' : ''}><span class="l">${LET[j]}</span><span>${esc(op)}</span></button>`).join('')}</div>
-    ${chosen !== null && o.feedback ? `<div class="fb ${chosen === q.answer ? 'ok' : 'no'}"><b>${chosen === q.answer ? 'נכון.' : `עוד לא. התשובה הנכונה היא ${LET[q.answer]}.`}</b> ${esc(q.why)}<div class="src">מקור: ${esc(q.src)}</div></div>` : ''}
-    <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="qn" ${chosen === null ? 'disabled' : ''}>${o.feedback ? (i === qs.length - 1 ? 'לסיום' : 'לשאלה הבאה') : (i === qs.length - 1 ? 'להגיש' : 'הבאה')}</button></div></div>`;
-    el.querySelectorAll('.opt').forEach(b => b.onclick = () => { chosen = +b.dataset.j; draw(); });
-    const n = el.querySelector('#qn'); n.onclick = () => {
-      const ok = chosen === q.answer; ans.push({q, chosen, ok}); if (ok) { score++; delete S.wrong[q.id]; } else S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; save();
-      i++; chosen = null; draw(); if (!o.compact) el.scrollIntoView({block: 'start'});
-    };
-  };
-  const end = () => {
-    const wrong = ans.filter(a => !a.ok);
-    let byUnit = '';
-    if (o.exam) { byUnit = `<h3>לפי יחידות</h3><div style="display:grid;gap:10px">${U.map(u => { const a = ans.filter(x => x.q.unit === u.id); if (!a.length) return ''; const p = Math.round(100 * a.filter(x => x.ok).length / a.length); return `<div><div class="row" style="justify-content:space-between"><span>${esc(u.title)}</span><span>${a.filter(x => x.ok).length}/${a.length}</span></div><div class="bar"><i style="width:${p}%;background:${p < 60 ? 'var(--coral)' : 'var(--teal)'}"></i></div></div>`; }).join('')}</div><p class="small muted">פס כתום = כדאי לחזור על היחידה הזאת.</p>`; }
-    el.innerHTML = `<div class="card"><h2>${score} מתוך ${qs.length}</h2>${byUnit}
-    ${wrong.length ? `<h3 style="margin-top:16px">שאלות לחזור עליהן</h3>${wrong.map(a => `<details><summary>${esc(a.q.q)}</summary><p>התשובה הנכונה: <b>${esc(a.q.options[a.q.answer])}</b></p>${a.chosen !== null ? `<p class="muted small">בחרת: ${esc(a.q.options[a.chosen])}</p>` : ''}<p>${esc(a.q.why)}</p><div class="src">מקור: ${esc(a.q.src)}</div></details>`).join('')}` : '<p>כל התשובות נכונות.</p>'}
-    <div class="row" style="margin-top:12px">${wrong.length ? '<button class="btn" id="again">לתרגל שוב רק את מה שעוד לא</button>' : ''}${o.compact ? '' : '<a class="btn ghost" href="#practice">לבחור תרגול אחר</a>'}</div></div>`;
-    const a = el.querySelector('#again'); if (a) a.onclick = () => quiz(el, wrong.map(x => x.q), {...o, exam: false, feedback: true});
-  };
-  if (!qs.length) { el.innerHTML = '<p class="muted">אין כאן שאלות.</p>'; return; }
-  draw();
-}
-function practice() {
-  const p = pending; pending = null;
-  if (p) {
-    let qs = p.mistakes ? Q.filter(q => S.wrong[q.id]) : p.units ? Q.filter(q => p.units.includes(q.unit)) : Q.filter(q => p.topics.includes(q.topic));
-    if (p.topics && !qs.length) qs = Q.filter(q => p.topics.some(t => t.startsWith(q.unit)));
-    app.innerHTML = `<a href="#practice" class="muted small">→ בחירת תרגול</a><h1>תרגול</h1><div id="qz"></div>`;
-    return quiz(document.getElementById('qz'), shuffle(qs), {feedback: true});
+function plan(key) {           // בחירות אקראיות נשמרות, כדי שהמקום יישמר בדיוק
+  const s = PLAN.find(x => x.id === key), r = S.run[key] || (S.run[key] = {i: 0}), keep = (k, f) => r[k] || (r[k] = f());
+  const examSteps = () => { const ids = keep('exam', pickExam); keep('a', () => ({}));
+    return [P.text('מבחן דמה', '', '<h1>מבחן דמה</h1><p class="text">25 שאלות מכל הנושאים, אחת בכל פעם. אין שעון.</p><p class="text">אפשר לחזור לשאלה קודמת ולשנות. ההסברים מופיעים בסוף.</p>', 'להתחיל'), ...ids.map((id, i) => P.exq(r, id, i + 1, ids.length)), P.result(r, ids)]; };
+  if (!s) {
+    if (key === 'exam') return {title: 'מבחן דמה', back: 'home', steps: examSteps()};
+    if (TOP[key]) return {title: TOP[key].title, back: TOP[key].unit.id, steps: topicSteps(TOP[key]), done: () => { S.topics[key] = true; }};
+    const [, kind, arg] = key.match(/^([pco])-(.+)$/);
+    if (kind === 'c') return {back: arg, steps: keep('cards', () => pickCards([arg], 99)).map(id => P.card('חזרה', id))};
+    if (kind === 'o') return {back: arg, steps: UN[arg].open.map((_, i) => P.open('תרגול', arg, i))};
+    const ids = keep('quiz', () => arg === 'mix' ? pickWrong(16) : (arg === 'wrong' ? shuffle(wrongs()) : shuffle(Q.filter(q => q.unit === arg))).map(q => q.id));
+    return {back: UN[arg] ? arg : 'home', steps: ids.map(id => P.quiz('תרגול', '', id))};
   }
-  const wn = Q.filter(q => S.wrong[q.id]).length;
-  app.innerHTML = `<h1>תרגול</h1><p class="muted">בוחרות מה לתרגל. אחרי כל שאלה מופיע הסבר, גם כשהתשובה נכונה.</p>
-  ${wn ? `<div class="card" style="margin-bottom:16px;background:var(--goldSoft)"><b>${wn} שאלות שעוד לא הצליחו</b><p class="small muted">השאלות האלה נשמרות כאן עד שעונים עליהן נכון.</p><button class="btn" id="mis">לתרגל אותן</button></div>` : ''}
-  <div class="grid">${U.map((u, i) => `<div class="card" style="border-top:8px solid ${u.color}"><span class="small muted">יחידה ${i + 1}</span><h3>${esc(u.title)}</h3>
-  <button class="btn" data-u="${u.id}" style="width:100%;margin-bottom:8px">כל היחידה (${u.quiz.length})</button>
-  ${u.topics.map(t => { const n = u.quiz.filter(q => q.topic === t.id).length; return n ? `<button class="btn ghost small" data-t="${t.id}" style="width:100%;margin-bottom:6px">${esc(t.title)} (${n})</button>` : ''; }).join('')}</div>`).join('')}</div>`;
-  app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => go('practice', {units: [b.dataset.u]}));
-  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go('practice', {topics: [b.dataset.t]}));
-  const m = document.getElementById('mis'); if (m) m.onclick = () => go('practice', {mistakes: true});
+  const st = [];
+  if (s.warm) keep('cards', () => pickCards(s.warm.units, s.id === 's19' ? 12 : 8)).forEach(id => st.push(P.card('חימום', id)));
+  if (s.exam) st.push(...examSteps());
+  else if (s.id === 's19') {
+    keep('quiz', () => pickWrong(12)).forEach(id => st.push(P.quiz('תרגול', 'שאלות לחזור עליהן', id)));
+    keep('weak', weakUnits).forEach(u => st.push(P.text('חזרה', 'נושא לחזק', summaryHtml(UN[u], true)), ...UN[u].open.map((_, i) => P.open('חזרה', u, i))));
+  } else {
+    const L = keep('learn', () => { const x = s.topics.filter(id => !S.topics[id]); return x.length ? x : S.done[s.id] ? s.topics : []; }).map(id => TOP[id]);
+    L.forEach((t, i) => { st.push(...topicSteps(t)); if (!i) st.push(P.text('הפסקה', '', '<h1>הפסקה</h1><p class="text">5 דקות. לקום, לשתות, לזוז.</p>', 'חזרתי')); });
+    if (s.practice) Q.filter(q => s.practice.topics.includes(s.practice.mode === 'units' ? q.unit : q.topic)).forEach(q => st.push(P.quiz('תרגול', '', q.id)));
+    s.topics.map(id => TOP[id]).filter(t => t === t.unit.topics[t.unit.topics.length - 1]).forEach(t => st.push(P.text('סיום', 'מה לזכור מהנושא', summaryHtml(t.unit))));
+  }
+  if (s.id === 's20') { U.forEach((u, i) => st.push(P.text('חזרה', `נושא ${i + 1} מתוך ${U.length}`, summaryHtml(u, true)))); st.push(P.text('סיום', '', '<h1>ערב המבחן</h1><p class="text">לא ללמוד חומר חדש. לישון טוב.</p>')); }
+  const v = (s.videos || []).map(v => `<li>${esc(v)}</li>`).join('');
+  st.push(P.text('סיום', '', `<h1>זהו להיום</h1><p class="text">לספר בקול שלושה דברים מהפגישה.</p>${v ? more('סרטונים במודל שמתאימים לפגישה', `<ul class="clean">${v}</ul>`) : ''}`, 'סיימתי את הפגישה'));
+  return {title: s.title, back: 'home', steps: st, done: () => { S.done[s.id] = true; s.topics.forEach(t => S.topics[t] = true); }};
 }
-function exam() {
-  app.innerHTML = `<h1>מבחן דמה</h1><p class="muted">25 שאלות מכל היחידות, בערך 4 מכל יחידה. אין שעון. ההסברים מופיעים בסוף.</p><div id="qz"><button class="btn coral" id="st">להתחיל</button></div>`;
-  document.getElementById('st').onclick = () => {
-    const per = Math.floor(25 / U.length); let qs = [];
-    U.forEach(u => qs.push(...shuffle(Q.filter(q => q.unit === u.id)).slice(0, per)));
-    qs.push(...shuffle(Q.filter(q => !qs.includes(q))).slice(0, 25 - qs.length));
-    quiz(document.getElementById('qz'), shuffle(qs), {feedback: false, exam: true});
+function play(key) {
+  const pl = plan(key); bar('play', pl.back);
+  if (!pl.steps.length) { delete S.run[key]; return go('home'); }
+  const r = S.run[key], phs = [];
+  pl.steps.forEach((s, i) => { const l = phs[phs.length - 1]; l && l.ph === s.ph ? l.n++ : phs.push({ph: s.ph, at: i, n: 1}); });
+  const draw = () => {
+    r.i = Math.min(Math.max(r.i, 0), pl.steps.length - 1); save();
+    const s = pl.steps[r.i], cur = phs.findIndex(p => r.i >= p.at && r.i < p.at + p.n);
+    app.innerHTML = `<div class="play"><div class="where"><span><b>${esc(s.ph)}</b>${s.sub ? ' · ' + esc(s.sub) : ''}</span></div>
+    <div class="prog" role="img" aria-label="שלב ${cur + 1} מתוך ${phs.length}">${phs.map((p, i) => `<i style="flex-grow:${Math.sqrt(p.n)}"><u style="width:${i < cur ? 100 : i > cur ? 0 : 100 * (r.i - p.at + 1) / p.n}%"></u></i>`).join('')}</div>
+    <div id="scr"></div><div class="dock" id="dock"></div></div>`;
+    const el = document.getElementById('scr'), dock = document.getElementById('dock');
+    const put = html => { dock.innerHTML = (r.i && !s.lock ? '<button class="btn ghost" id="bk">הקודם</button>' : '') + html; const b = document.getElementById('bk'); if (b) b.onclick = () => { r.i--; draw(); scrollTo(0, 0); }; };
+    const c = {
+      next: () => { if (r.i === pl.steps.length - 1) { if (pl.done) pl.done(); delete S.run[key]; save(); go(pl.back); return; } r.i++; draw(); scrollTo(0, 0); },
+      main: (l, f) => { put(`<button class="btn big" id="mn" ${f ? '' : 'disabled'}>${l}</button>`); if (f) document.getElementById('mn').onclick = f; },
+      two: (a, fa, b, fb) => { put(`<button class="btn soft" id="m2">${b}</button><button class="btn big" id="mn">${a}</button>`); document.getElementById('mn').onclick = fa; document.getElementById('m2').onclick = fb; }};
+    s.render(el, c);
   };
+  draw();
 }
 
-// ---------- flashcards
-function cards() {
-  const p = pending; pending = null;
-  let sel = p && p.units ? p.units : null;
-  const pick = () => {
-    const kn = u => u.flashcards.filter(f => S.known[f.id]).length;
-    app.innerHTML = `<h1>כרטיסיות</h1><p class="muted">רואים שאלה, עונים בקול, הופכים. אם ידעת, הכרטיס יוצא מהחפיסה. אם עוד לא, הוא חוזר לסוף.</p>
-    <div class="grid">${U.map((u, i) => `<button class="card" data-u="${u.id}" style="text-align:start;border-top:8px solid ${u.color}"><span class="small muted">יחידה ${i + 1}</span><h3>${esc(u.title)}</h3><div class="bar"><i style="width:${100 * kn(u) / u.flashcards.length}%"></i></div><span class="small muted">ידעת ${kn(u)} מתוך ${u.flashcards.length}</span></button>`).join('')}</div>
-    <div class="row" style="margin-top:16px"><button class="btn ghost" id="reset">לאפס את מה שסומן כ"ידעתי"</button></div>`;
-    app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { sel = [b.dataset.u]; run(); });
-    document.getElementById('reset').onclick = () => { S.known = {}; save(); pick(); };
-  };
-  const run = () => {
-    let deck = shuffle(CARDS.filter(c => sel.includes(c.unit) && !S.known[c.id]));
-    if (!deck.length) deck = shuffle(CARDS.filter(c => sel.includes(c.unit)));
-    let back = false;
-    const draw = () => {
-      if (!deck.length) { app.innerHTML = `<h1>כרטיסיות</h1><div class="card"><h2>סיימת את החפיסה</h2><p>כל הכרטיסים סומנו כ"ידעתי".</p><button class="btn" id="bk">לבחור חפיסה אחרת</button></div>`; document.getElementById('bk').onclick = pick; return; }
-      const c = deck[0];
-      app.innerHTML = `<button class="btn ghost small" id="bk">→ כל החפיסות</button><h1>כרטיסיות</h1><p class="muted">נשארו ${deck.length} · ${esc(sel.map(id => UN[id].title).join(', '))}</p>
-      <button class="fc ${back ? 'back' : ''}" id="fc" style="width:100%" aria-live="polite">${esc(back ? c.back : c.front)}</button>
-      <div class="row" style="margin-top:14px;justify-content:center">${back ? '<button class="btn ghost" id="no">עוד לא</button><button class="btn" id="yes">ידעתי</button>' : '<button class="btn" id="flip">להפוך</button>'}</div>`;
-      document.getElementById('bk').onclick = pick;
-      document.getElementById('fc').onclick = () => { back = !back; draw(); };
-      const f = document.getElementById('flip'); if (f) f.onclick = () => { back = true; draw(); };
-      const y = document.getElementById('yes'); if (y) y.onclick = () => { S.known[c.id] = true; save(); deck.shift(); back = false; draw(); };
-      const n = document.getElementById('no'); if (n) n.onclick = () => { deck.push(deck.shift()); back = false; draw(); };
-    };
-    draw();
-  };
-  sel ? run() : pick();
+// ---------- תוכנית, הגדרות ומידע
+function all() {
+  bar();
+  app.innerHTML = `<h1>תוכנית, הגדרות ומידע</h1>
+  <details><summary>כל הפגישות לפי שבועות</summary>${[1, 2, 3, 4].map(w => `<p class="small muted" style="margin:14px 0 4px">שבוע ${w}</p><div class="list">${PLAN.filter(s => s.week === w).map(s => `<a href="#${s.id}">${s.n}. ${esc(s.title)}${S.done[s.id] ? ' <span class="pill">הסתיים</span>' : ''}</a>`).join('')}</div>`).join('')}</details>
+  <details><summary>גודל הטקסט</summary><div class="row"><button class="btn ghost" id="fsm">קטן יותר</button><button class="btn ghost" id="fsp">גדול יותר</button></div></details>
+  <details><summary>כרטיסיות שסימנת "ידעתי"</summary><p>${Object.keys(S.known).length} מתוך ${CARDS.length}. איפוס יחזיר את כולן לחזרה.</p><button class="btn ghost" id="reset">לאפס את הסימון</button></details>
+  <details><summary>למי שמלווה את הלמידה</summary>${DATA.guide}</details>`;
+  document.getElementById('fsm').onclick = () => { S.fs = Math.max(15, S.fs - 1); setFs(); save(); };
+  document.getElementById('fsp').onclick = () => { S.fs = Math.min(24, S.fs + 1); setFs(); save(); };
+  document.getElementById('reset').onclick = () => { S.known = {}; save(); all(); };
 }
-
-// ---------- summary
-function summary() {
-  app.innerHTML = `<h1>דפי סיכום</h1><p class="muted">כל היחידות בעמוד אחד, עם התרשימים. טוב לחזרה ביום שלפני המבחן.</p>
-  <div class="row scroll" style="flex-wrap:nowrap;margin-bottom:16px">${U.map(u => `<a class="pill" href="#" data-j="${u.id}" style="flex:none;text-decoration:none">${esc(u.title)}</a>`).join('')}</div>
-  ${U.map((u, i) => `<section id="s-${u.id}" style="margin-bottom:30px"><div class="unitHead" style="background:${u.color}"><span class="small">יחידה ${i + 1}</span><h2 style="margin:0">${esc(u.title)}</h2></div>
-  <ul class="clean">${u.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul>${u.topics.map(t => visual(t.visual)).join('')}</section>`).join('')}`;
-  app.querySelectorAll('[data-j]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('s-' + a.dataset.j).scrollIntoView(); });
-}
-
+function summary() { bar(); app.innerHTML = `<h1>דפי סיכום</h1>${U.map(u => `<details><summary>${esc(NAME[u.id])}</summary>${summaryHtml(u, true)}</details>`).join('')}`; }
 // ---------- router
 function route() {
-  const h = location.hash.slice(1) || 'home';
-  document.querySelectorAll('#nav a').forEach(a => { const m = a.getAttribute('href').slice(1); (h === m || (m === 'units' && (UN[h] || TOP[h])) || (m === 'home' && /^s\d+$/.test(h))) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-  const s = PLAN.find(x => x.id === h);
-  if (s) session(s); else if (UN[h]) unit(UN[h]); else if (TOP[h]) topic(TOP[h]);
-  else ({units, cards, practice, exam, summary}[h] || home)();
-  if (!pending) scrollTo(0, 0);
+  const h = location.hash.slice(1) || 'home', m = h.match(/^sum-(u\d)$/);
+  if (h === 'exam' || PLAN.some(x => x.id === h) || TOP[h] || /^(p-(mix|wrong)|[pco]-u[1-6])$/.test(h)) play(h);
+  else if (UN[h]) unitPage(UN[h]);
+  else if (m && UN[m[1]]) { bar('', m[1]); app.innerHTML = summaryHtml(UN[m[1]], true); }
+  else ({all, summary}[h] || home)();
+  scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
 addEventListener('claude:export', e => e.detail.setRows('#app', Q.map(q => ({'יחידה': UN[q.unit].title, 'שאלה': q.q, 'תשובה': q.options[q.answer], 'הסבר': q.why}))));
